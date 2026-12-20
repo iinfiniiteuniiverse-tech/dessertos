@@ -2658,6 +2658,9 @@ esac
   [ "${TOUCHPAD_DEFAULTS:-1}" = 0 ] && echo "ro.dessert.touchpad_defaults=0"
   # Read by optimize.sh (dessert_battery_apps): BATTERY_OPTIMIZE_GOOGLE=1 takes Chrome and the Google app off the battery allowlist.
   [ "${BATTERY_OPTIMIZE_GOOGLE:-0}" = 1 ] && echo "ro.dessert.battery_optimize_google=1"
+  # Read by optimize.sh (dessert_oem_and_appcast): HIDE_APPCAST=0 keeps App Cast UI entries; DISABLE_PHONEHUB=1 disables com.google.ambient.streaming.
+  [ "${HIDE_APPCAST:-1}" = 0 ] && echo "ro.dessert.hide_appcast=0"
+  [ "${DISABLE_PHONEHUB:-0}" = 1 ] && echo "ro.dessert.disable_phonehub=1"
   case "${POWER_MODE:-auto}" in auto|off|quiet|cool|balanced|performance) echo "ro.dessert.power_mode=${POWER_MODE:-auto}" ;; *) echo "ro.dessert.power_mode=auto" ;; esac
   if [ "$GPU_SW" = 1 ]; then
     echo "ro.surface_flinger.supports_background_blur=0"
