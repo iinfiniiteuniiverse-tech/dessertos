@@ -32,7 +32,7 @@ jobs:
 
       - name: Build image
         run: |
-          python tools/build_windows.py
+          printf '1\n' | python tools/build_windows.py
 
       - name: Upload build output
         uses: actions/upload-artifact@v4
