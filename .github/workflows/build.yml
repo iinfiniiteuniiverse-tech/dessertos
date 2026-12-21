@@ -33,7 +33,10 @@ jobs:
       
       - name: Build image
         run: |
-          printf '1\ny\n' | python -u tools/build_windows.py
+          python -u tools/build_windows.py <<'EOF'
+          1
+          y
+          EOF
 
 
       - name: Upload build output
